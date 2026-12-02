@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RizKata — Content Copywriting & Text Overlay Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="description" content="RizKata: studio copywriting, kutipan, dan teks overlay untuk konten IG/TikTok." />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+  <!-- AMBIENT MESH LIGHTING DINAMIS SESUAI TEMPLATE TEMA -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="glow-spot spot-1"></div>
+    <div class="glow-spot spot-2"></div>
+    <div class="glow-spot spot-3"></div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <h1>RizKata</h1>
+          <span class="brand-sub">Studio Copy & Overlay</span>
+        </div>
+      </div>
+
+      <!-- THEME TEMPLATE SWITCHER -->
+      <div class="theme-switcher" id="themeSwitcher" title="Pilih Template Warna Gradasi">
+        <button class="theme-dot active" data-theme-val="aurora" style="--dot-grad: linear-gradient(135deg, #6366f1, #06b6d4)" title="Midnight Aurora (Indigo - Cyan)"></button>
+        <button class="theme-dot" data-theme-val="sunset" style="--dot-grad: linear-gradient(135deg, #f43f5e, #a855f7)" title="Sunset Dusk (Rose - Violet)"></button>
+        <button class="theme-dot" data-theme-val="frost" style="--dot-grad: linear-gradient(135deg, #38bdf8, #818cf8)" title="Nordic Frost (Sky - Periwinkle)"></button>
+        <button class="theme-dot" data-theme-val="emerald" style="--dot-grad: linear-gradient(135deg, #10b981, #06b6d4)" title="Emerald Mist (Teal - Mint)"></button>
+      </div>
+
+      <div class="header-actions">
+        <div class="stock-pill" title="Sisa stok teks yang belum terpakai">
+          <span class="dot-accent"></span>
+          <span id="stockCounter">0 / 0</span>
+        </div>
+
+        <button id="btnQuickReset" class="btn btn-glass btn-sm" title="Pulihkan semua teks & reset filter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Reset</span>
+        </button>
+
+        <button id="btnHistory" class="btn btn-glass btn-sm" aria-label="Riwayat Tersalin">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Riwayat (<span id="historyCount">0</span>)</span>
+        </button>
+
+        <button id="btnSettings" class="btn btn-glass btn-icon btn-sm" aria-label="Pengaturan API" title="Pengaturan Gemini API">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span id="apiDot" class="api-dot is-off" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- COMPACT COMMAND DOCK (AI RACIK KATA + FILTER TERPADU) -->
+    <section class="command-dock glass-surface" aria-label="Kontrol Racik Kata dan Filter">
+      <form id="aiForm" class="ai-strip">
+        <div class="ai-input-wrap">
+          <svg class="spark-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <input type="text" id="aiKeyword" placeholder="Racik kata dari situasi... (cth: mati rasa, pulang kerja, rindu)" maxlength="50" required />
+          <span id="engineBadge" class="engine-tag" title="Mesin AI aktif">Offline Engine</span>
+        </div>
+
+        <div class="ai-selects">
+          <select id="aiCategory" aria-label="Pilih Kategori Racikan">
+            <option value="Cinta & Patah Hati">Cinta & Patah Hati</option>
+            <option value="Fase Dewasa">Fase Dewasa</option>
+            <option value="Jeda & Lelah">Jeda & Lelah</option>
+            <option value="Relasi & Batasan">Relasi & Batasan</option>
+            <option value="Monolog Malam">Monolog Malam</option>
+            <option value="Progres Pelan">Progres Pelan</option>
+          </select>
+
+          <select id="aiTone" aria-label="Pilih Nada Racikan">
+            <option value="Tenang & Validasi">Tenang & Validasi</option>
+            <option value="Realistis & Dewasa">Realistis & Dewasa</option>
+            <option value="Menampar (Blunt/To-the-Point)">Menampar (Blunt)</option>
+          </select>
+
+          <select id="aiFormat" aria-label="Pilih Format Konten">
+            <option value="quote">Kutipan</option>
+            <option value="list">Tanda-tanda</option>
+            <option value="poll">Polling</option>
+            <option value="chat">Chat</option>
+          </select>
+
+          <button type="submit" id="btnGenerateAI" class="btn btn-primary-grad">
+            <span>Racik</span>
+          </button>
+          <button type="button" id="btnBatchAI" class="btn btn-glass" title="Racik 10 teks sekaligus lewat Gemini (butuh API key). Tanpa key, dipakai Remix.">
+            <span>×10</span>
+          </button>
+          <button type="button" id="btnRemix" class="btn btn-glass" title="Gabungkan ulang hook, isi, dan penutup dari teks yang ada jadi kombinasi baru">
+            <span>Remix</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="dock-divider"></div>
+
+      <!-- Swipeable Category Chips -->
+      <div class="dock-row">
+        <div class="chip-scroller" id="categoryFilters">
+          <button class="chip active" data-cat="Semua">Semua</button>
+          <button class="chip" data-cat="Cinta & Patah Hati">Cinta & Patah Hati</button>
+          <button class="chip" data-cat="Fase Dewasa">Fase Dewasa</button>
+          <button class="chip" data-cat="Jeda & Lelah">Jeda & Lelah</button>
+          <button class="chip" data-cat="Relasi & Batasan">Relasi & Batasan</button>
+          <button class="chip" data-cat="Monolog Malam">Monolog Malam</button>
+          <button class="chip" data-cat="Progres Pelan">Progres Pelan</button>
+        </div>
+      </div>
+
+      <!-- Tone & Format Controls -->
+      <div class="dock-row dock-bottom">
+        <div class="chip-scroller" id="toneFilters">
+          <button class="chip chip-sub active" data-tone="Semua">Semua Nada</button>
+          <button class="chip chip-sub" data-tone="Tenang & Validasi">Tenang</button>
+          <button class="chip chip-sub" data-tone="Realistis & Dewasa">Realistis</button>
+          <button class="chip chip-sub" data-tone="Menampar (Blunt/To-the-Point)">Menampar</button>
+        </div>
+
+        <div class="view-controls">
+          <div class="segmented-control" id="formatToggle">
+            <button class="seg-btn active" data-format="tunggal">1 Slide</button>
+            <button class="seg-btn" data-format="pov">POV 3 Part</button>
+          </div>
+          <label class="lowercase-toggle" title="Gaya huruf kecil semua">
+            <input type="checkbox" id="toggleLowercase" checked />
+            <span>aa</span>
+          </label>
+          <label class="lowercase-toggle" title="Ubah kata baku jadi bahasa sehari-hari (gak, udah, aja)">
+            <input type="checkbox" id="toggleSlang" checked />
+            <span>gaul</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECK 3 KARTU AKTIF (STUDIO STAGE) -->
+    <section class="stage-section" aria-label="Pilihan Teks Aktif">
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <div id="emptyState" class="empty-state glass-surface hidden">
+        <h3>Stok Teks pada Filter Ini Habis</h3>
+        <p class="muted-text">Sistem Anti-Basi menyembunyikan teks yang sudah disalin agar kontenmu tidak pernah berulang.</p>
+        <div class="empty-actions">
+          <button id="btnResetFilter" class="btn btn-glass">Tampilkan Semua Kategori</button>
+          <button id="btnResetUsedEmpty" class="btn btn-primary-grad">Pulihkan Semua Stok Teks</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EXPORT OVERLAY PNG TRANSPARAN -->
+  <div id="overlayModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="overlayModalTitle">
+    <div class="modal-box modal-lg glass-surface">
+      <div class="modal-header">
+        <h3 id="overlayModalTitle">Studio Overlay PNG Transparan</h3>
+        <button class="btn-close" data-close="overlayModal">&times;</button>
+      </div>
+
+      <div class="overlay-workspace">
+        <div class="canvas-preview-wrap">
+          <div class="checkerboard-bg">
+            <canvas id="overlayCanvas" width="1080" height="1080"></canvas>
+          </div>
+          <span class="canvas-hint">1080 × 1080 px • Transparan siap tempel di CapCut / Reels / TikTok</span>
+        </div>
+
+        <div class="overlay-controls">
+          <div class="control-block">
+            <label for="ovTextEdit">Edit Teks (Enter untuk baris baru)</label>
+            <textarea id="ovTextEdit" rows="3"></textarea>
+          </div>
+
+          <div class="control-block">
+            <label for="ovFont">Tipografi</label>
+            <select id="ovFont">
+              <option value="Plus Jakarta Sans">Plus Jakarta Sans (Clean Modern)</option>
+              <option value="Lora">Lora (Editorial Serif)</option>
+              <option value="Space Mono">Space Mono (Jurnal / Monospace)</option>
+              <option value="Caveat">Caveat (Tulisan Tangan)</option>
+            </select>
+          </div>
+
+          <div class="control-grid-2">
+            <div class="control-block">
+              <label for="ovSize">Ukuran (<span id="ovSizeVal">46</span>px)</label>
+              <input type="range" id="ovSize" min="28" max="76" value="46" />
+            </div>
+
+            <div class="control-block">
+              <label>Perataan</label>
+              <div class="segmented-control full" id="ovAlignGroup">
+                <button type="button" class="seg-btn active" data-align="center">Tengah</button>
+                <button type="button" class="seg-btn" data-align="left">Kiri</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-grid-2">
+            <div class="control-block">
+              <label>Warna / Gradasi Teks</label>
+              <div class="color-swatches" id="ovColorGroup">
+                <button type="button" class="swatch active" data-fill="solid:#FFFFFF" style="background:#FFFFFF" title="Putih Bersih"></button>
+                <button type="button" class="swatch" data-fill="solid:#0B0F17" style="background:#0B0F17; border-color:#475569" title="Hitam Pekat"></button>
+                <button type="button" class="swatch" data-fill="grad:#818cf8,#22d3ee" style="background:linear-gradient(135deg,#818cf8,#22d3ee)" title="Gradasi Aurora"></button>
+                <button type="button" class="swatch" data-fill="grad:#fb7185,#c084fc" style="background:linear-gradient(135deg,#fb7185,#c084fc)" title="Gradasi Sunset"></button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label>Bayangan Kontras</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="ovShadow" checked />
+                <span>Text Shadow</span>
+              </label>
+            </div>
+          </div>
+
+          <button id="btnDownloadPNG" class="btn btn-primary-grad btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download PNG Transparan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT TERSALIN -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-box glass-surface">
+      <div class="modal-header">
+        <div>
+          <h3 id="historyModalTitle">Riwayat Tersalin (15 Terakhir)</h3>
+          <p class="muted-text text-sm">Cadangan cepat jika lupa menempel teks di aplikasi edit video.</p>
+        </div>
+        <button class="btn-close" data-close="historyModal">&times;</button>
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+
+      <div class="modal-footer">
+        <button id="btnResetDatabase" class="btn btn-danger-outline btn-sm">
+          Reset Total
+        </button>
+        <button class="btn btn-glass btn-sm" data-close="historyModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box modal-sm glass-surface">
+      <div class="modal-header">
+        <h3 id="resetModalTitle">Opsi Reset RizKata</h3>
+        <button class="btn-close" data-close="resetModal">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.6rem;">
+        <button id="btnResetFilterOnly" class="btn btn-glass btn-block">
+          Reset Filter & Acak Ulang 3 Kartu
+        </button>
+        <button id="btnResetStockOnly" class="btn btn-primary-grad btn-block">
+          Pulihkan Semua Stok Teks Terpakai
+        </button>
+        <button id="btnResetEverything" class="btn btn-danger-outline btn-block">
+          Reset Total (Stok + Riwayat + Teks Racikan)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN GEMINI API -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-box modal-sm glass-surface">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">Pengaturan Otak AI</h3>
+        <button class="btn-close" data-close="settingsModal">&times;</button>
+      </div>
+
+      <div class="control-block settings-stack">
+        <div class="control-block">
+          <label for="aiProvider">Penyedia AI</label>
+          <select id="aiProvider">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">Kompatibel OpenAI (Groq, OpenRouter, OpenAI)</option>
+          </select>
+        </div>
+
+        <!-- GEMINI -->
+        <div id="geminiFields" class="control-block">
+          <label for="geminiApiKey">Google Gemini API Key (Opsional)</label>
+          <input type="password" id="geminiApiKey" placeholder="Tempel API key di sini" autocomplete="off" spellcheck="false" />
+          <p class="helper-text">Disimpan lokal di browser Anda. Jika kosong, RizKata otomatis memakai <strong>Smart Phrase Combiner</strong> offline tanpa kuota.</p>
+        </div>
+
+        <!-- KOMPATIBEL OPENAI -->
+        <div id="openaiFields" class="control-block hidden">
+          <label for="oaPreset">Layanan</label>
+          <select id="oaPreset">
+            <option value="https://api.groq.com/openai/v1">Groq</option>
+            <option value="https://openrouter.ai/api/v1">OpenRouter</option>
+            <option value="https://api.openai.com/v1">OpenAI</option>
+            <option value="custom">Alamat lain...</option>
+          </select>
+
+          <label for="oaBaseUrl">Alamat API</label>
+          <input type="text" id="oaBaseUrl" placeholder="https://api.groq.com/openai/v1" autocomplete="off" spellcheck="false" />
+
+          <label for="oaKey">API Key</label>
+          <input type="password" id="oaKey" placeholder="Tempel API key di sini" autocomplete="off" spellcheck="false" />
+
+          <label for="oaModel">Nama Model</label>
+          <input type="text" id="oaModel" placeholder="Pilih dari daftar atau ketik nama persis" autocomplete="off" spellcheck="false" />
+
+          <button type="button" id="btnFetchModels" class="btn btn-glass btn-sm">Ambil daftar model</button>
+          <div id="oaModelChips" class="model-chips hidden"></div>
+          <p class="helper-text">Key disimpan lokal di browser Anda. Tekan "Ambil daftar model" setelah mengisi alamat dan key, lalu ketuk nama model untuk memilihnya.</p>
+        </div>
+
+        <div class="api-test-row">
+          <button type="button" id="btnTestApi" class="btn btn-glass btn-sm">Tes Koneksi</button>
+        </div>
+        <p id="apiStatusText" class="api-status-text is-off" role="status" aria-live="polite">Belum ada API key. Memakai mesin offline.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnClearApiKey" class="btn btn-glass btn-sm">Hapus Key</button>
+        <button id="btnSaveApiKey" class="btn btn-primary-grad btn-sm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Tersalin!</div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
